@@ -2,6 +2,7 @@ import { appendFileSync } from "node:fs";
 import { getSnapshot } from "./coingecko.ts";
 import { quoteExit, sendReceipt } from "./exit.ts";
 import { evaluate } from "./engine.ts";
+import { notify } from "./telegram.ts";
 import { DEFAULT_POLICY } from "./types.ts";
 import type { Result, Snapshot } from "./types.ts";
 
@@ -9,7 +10,7 @@ const WATCHLIST = (process.env.WATCHLIST ?? "").split(",").map((s) => s.trim()).
 const POSITION_USD = Number(process.env.POSITION_USD ?? 100);
 const DRY_RUN = process.env.DRY_RUN !== "false";
 const RECORD = process.env.RECORD === "true";
-const DECIMALS = Number(process.env.EXIT_DECIMALS ?? 6); // pump.fun tokens use 6
+const DECIMALS = Number(process.env.EXIT_DECIMALS ?? 6); // fallback if CoinGecko has no decimals
 const MIN_REALISED_PCT = Number(process.env.EXIT_MIN_REALISED_PCT ?? 50);
 const INTERVAL_MS = 30_000;
 
@@ -17,7 +18,9 @@ const last = new Map<string, Snapshot>();
 const acted = new Set<string>();
 
 function note(s: Snapshot, r: Result, extra: string): string {
-  const lines = r.evidence.filter((e) => e.severity > 0).map((e) => `- ${e.signal}: ${e.value} (${e.source ?? "no source"})`);
+  const lines = r.evidence
+    .filter((e) => e.severity > 0)
+    .map((e) => `- ${e.signal}: ${e.value} (${e.source ?? "no source"})`);
   return `${r.verdict} ${s.symbol} (${s.mint})\n${lines.join("\n")}\n${extra}\nData: CoinGecko API`;
 }
 
@@ -36,11 +39,19 @@ async function handleBlock(s: Snapshot, prev: Snapshot | null, r: Result): Promi
   const extra = `Exit check (Jupiter, mainnet): ${route.note}; $${POSITION_USD} position would fetch $${(route.outUsd ?? 0).toFixed(4)} (${realisedPct.toFixed(1)}%) => ${label}`;
   const text = note(s, r, extra);
   console.log(text);
-  if (label !== "RUGGED") { console.log(`[skip] ${s.symbol}: ${label}, no exit`); return; }
+  if (label !== "UNVERIFIED") await notify(text);
+
+  if (label !== "RUGGED") {
+    console.log(`[skip] ${s.symbol}: ${label}, no exit`);
+    return;
+  }
   console.log(`[exit] ${DRY_RUN ? "DRY RUN " : ""}${s.symbol}: ${label}`);
   if (DRY_RUN) return;
+
   const sig = await sendReceipt(text, label);
-  console.log(`[receipt] https://explorer.solana.com/tx/${sig}?cluster=devnet`);
+  const url = `https://explorer.solana.com/tx/${sig}?cluster=devnet`;
+  console.log(`[receipt] ${url}`);
+  await notify(`Receipt (devnet): ${url}`);
 }
 
 async function tick() {
