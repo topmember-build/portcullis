@@ -53,6 +53,7 @@ export async function getSnapshot(mint: string): Promise<Snapshot> {
     mintAuthorityActive: yn(info?.mint_authority),
     freezeAuthorityActive: yn(info?.freeze_authority),
     isHoneypot: yn(info?.is_honeypot),
+    decimals: num(info?.decimals),
     sources,
   };
 }

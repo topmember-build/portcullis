@@ -9,21 +9,37 @@ const WATCHLIST = (process.env.WATCHLIST ?? "").split(",").map((s) => s.trim()).
 const POSITION_USD = Number(process.env.POSITION_USD ?? 100);
 const DRY_RUN = process.env.DRY_RUN !== "false";
 const RECORD = process.env.RECORD === "true";
+const DECIMALS = Number(process.env.EXIT_DECIMALS ?? 6); // pump.fun tokens use 6
+const MIN_REALISED_PCT = Number(process.env.EXIT_MIN_REALISED_PCT ?? 50);
 const INTERVAL_MS = 30_000;
 
 const last = new Map<string, Snapshot>();
 const acted = new Set<string>();
 
-function note(s: Snapshot, r: Result): string {
+function note(s: Snapshot, r: Result, extra: string): string {
   const lines = r.evidence.filter((e) => e.severity > 0).map((e) => `- ${e.signal}: ${e.value} (${e.source ?? "no source"})`);
-  return `${r.verdict} ${s.symbol} (${s.mint})\n${lines.join("\n")}\nData: CoinGecko API`;
+  return `${r.verdict} ${s.symbol} (${s.mint})\n${lines.join("\n")}\n${extra}\nData: CoinGecko API`;
 }
 
-async function exitPosition(s: Snapshot, text: string): Promise<void> {
-  const route = await quoteExit(s.mint, process.env.EXIT_RAW_AMOUNT ?? "1000000");
-  console.log(`[exit] ${DRY_RUN ? "DRY RUN " : ""}${s.symbol}: ${route.note}`);
+async function handleBlock(s: Snapshot, prev: Snapshot | null, r: Result): Promise<void> {
+  // Size the sale from the last healthy price, then ask Jupiter what the position would really fetch.
+  const refPrice = (prev ?? s).poolPriceUsd;
+  const tokens = POSITION_USD / refPrice;
+  const raw = BigInt(Math.floor(tokens * 10 ** (s.decimals ?? DECIMALS))).toString();
+  const route = await quoteExit(s.mint, raw);
+  const realisedPct = route.found ? ((route.outUsd ?? 0) / POSITION_USD) * 100 : 0;
+
+  let label = "UNVERIFIED";
+  if (route.kind === "noroute" || (route.found && realisedPct < MIN_REALISED_PCT)) label = "RUGGED";
+  else if (route.found) label = "MIGRATED";
+
+  const extra = `Exit check (Jupiter, mainnet): ${route.note}; $${POSITION_USD} position would fetch $${(route.outUsd ?? 0).toFixed(4)} (${realisedPct.toFixed(1)}%) => ${label}`;
+  const text = note(s, r, extra);
+  console.log(text);
+  if (label !== "RUGGED") { console.log(`[skip] ${s.symbol}: ${label}, no exit`); return; }
+  console.log(`[exit] ${DRY_RUN ? "DRY RUN " : ""}${s.symbol}: ${label}`);
   if (DRY_RUN) return;
-  const sig = await sendReceipt(text, route);
+  const sig = await sendReceipt(text, label);
   console.log(`[receipt] https://explorer.solana.com/tx/${sig}?cluster=devnet`);
 }
 
@@ -31,14 +47,13 @@ async function tick() {
   for (const mint of WATCHLIST) {
     try {
       const s = await getSnapshot(mint);
-      const r = evaluate(s, last.get(mint) ?? null, DEFAULT_POLICY, POSITION_USD);
+      const prev = last.get(mint) ?? null;
+      const r = evaluate(s, prev, DEFAULT_POLICY, POSITION_USD);
       last.set(mint, s);
       if (RECORD) appendFileSync("fixtures/recording.jsonl", JSON.stringify({ s, r }) + "\n");
       if (r.verdict === "BLOCK" && !acted.has(mint)) {
         acted.add(mint);
-        const text = note(s, r);
-        console.log(text);
-        await exitPosition(s, text);
+        await handleBlock(s, prev, r);
       } else if (r.verdict !== "BLOCK") {
         console.log(`${r.verdict} ${s.symbol} safe size $${r.maxSafeUsd}`);
       }

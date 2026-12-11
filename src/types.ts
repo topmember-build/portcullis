@@ -11,6 +11,7 @@ export type Snapshot = {
   mintAuthorityActive: boolean | null;
   freezeAuthorityActive: boolean | null;
   isHoneypot: boolean | null;
+  decimals: number | null;
   sources: Record<string, string>; // signal -> CoinGecko URL that produced the number
 };
 

@@ -64,7 +64,7 @@ export function evaluate(
   ev.push({
     signal: "volume_to_liquidity",
     severity: sev(vl >= policy.volLiqBlock, vl >= policy.volLiqWarn),
-    value: `24h volume is ${Number.isFinite(vl) ? vl.toFixed(1) : "inf"}x liquidity`,
+    value: `24h volume is ${Number.isFinite(vl) ? Math.min(vl, 999).toFixed(1) : "inf"}x liquidity`,
     rule: `< ${policy.volLiqWarn}x`,
     source: src("volume"),
   });
