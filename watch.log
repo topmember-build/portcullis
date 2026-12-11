@@ -1,0 +1,91 @@
+nohup: ignoring input
+
+> portcullis@0.1.0 watch
+> node --env-file-if-exists=.env src/watch.ts
+
+REDUCE JUMP safe size $12
+BLOCK QLINK (FYY6BW1PgqF4aeU51sWDQE5PcnvS82koZLMhNRnnaoF2)
+- liquidity_depth: $100 is ~10000.00% impact on $0 liquidity (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/FYY6BW1PgqF4aeU51sWDQE5PcnvS82koZLMhNRnnaoF2/pools?page=1)
+- pool_age: pool is 0.0h old (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/FYY6BW1PgqF4aeU51sWDQE5PcnvS82koZLMhNRnnaoF2/pools?page=1)
+Data: CoinGecko API
+[exit] DRY RUN QLINK: route found on mainnet
+REDUCE FLINDLE safe size $13
+REDUCE grave safe size $21
+REDUCE ANIMAL safe size $14
+ALLOW Minechy safe size $773
+REDUCE SOOTS safe size $2
+REDUCE DOOYET safe size $14
+REDUCE Black safe size $3
+REDUCE Doodlebug safe size $13
+REDUCE Lone safe size $13
+ALLOW Punch safe size $292
+REDUCE MTRUMP safe size $6
+REDUCE OPIUM safe size $15
+BLOCK FF (AewWeWVXFDuMMXZYPdWpA7yW2RVJXogyxiMwsAJjpump)
+- liquidity_depth: $100 is ~15.73% impact on $1272 liquidity (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/AewWeWVXFDuMMXZYPdWpA7yW2RVJXogyxiMwsAJjpump/pools?page=1)
+- holder_concentration: top 10 holders own 100.0% (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/AewWeWVXFDuMMXZYPdWpA7yW2RVJXogyxiMwsAJjpump/info)
+- pool_age: pool is 0.0h old (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/AewWeWVXFDuMMXZYPdWpA7yW2RVJXogyxiMwsAJjpump/pools?page=1)
+Data: CoinGecko API
+[exit] DRY RUN FF: not tradable on Jupiter (not indexed yet, or restricted)
+REDUCE monke safe size $13
+REDUCE Sakura safe size $12
+REDUCE NOOBIE safe size $3
+REDUCE Blade safe size $13
+REDUCE JUMP safe size $12
+REDUCE FLINDLE safe size $13
+BLOCK grave (FdMDLjr5xe3k6Wx9CaPTuEwR7jrvi8rjEGyLrjWBpump)
+- liquidity_depth: $100 is ~13.83% impact on $1446 liquidity (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/FdMDLjr5xe3k6Wx9CaPTuEwR7jrvi8rjEGyLrjWBpump/pools?page=1)
+- liquidity_drop: liquidity -33.9% since last check (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/FdMDLjr5xe3k6Wx9CaPTuEwR7jrvi8rjEGyLrjWBpump/pools?page=1)
+- pool_age: pool is 0.0h old (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/FdMDLjr5xe3k6Wx9CaPTuEwR7jrvi8rjEGyLrjWBpump/pools?page=1)
+Data: CoinGecko API
+[exit] DRY RUN grave: route found on mainnet
+REDUCE ANIMAL safe size $15
+ALLOW Minechy safe size $777
+BLOCK SOOTS (F4nUm2VEfv1LALuCKA6byBQGiau1QPyN5Q4auv4epump)
+- liquidity_depth: $100 is ~455.21% impact on $44 liquidity (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/F4nUm2VEfv1LALuCKA6byBQGiau1QPyN5Q4auv4epump/pools?page=1)
+- liquidity_drop: liquidity -79.0% since last check (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/F4nUm2VEfv1LALuCKA6byBQGiau1QPyN5Q4auv4epump/pools?page=1)
+- pool_age: pool is 0.0h old (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/F4nUm2VEfv1LALuCKA6byBQGiau1QPyN5Q4auv4epump/pools?page=1)
+Data: CoinGecko API
+[exit] DRY RUN SOOTS: no route: {"error":"No routes found","errorCode":"NO_ROUTES_FOUND"}
+REDUCE DOOYET safe size $14
+REDUCE Black safe size $4
+REDUCE Doodlebug safe size $13
+BLOCK Lone (qpJ3FoELgLbwn8WYw2XkEwM5KuV3wyFiMHvHERPpump)
+- liquidity_depth: $100 is ~39.65% impact on $504 liquidity (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/qpJ3FoELgLbwn8WYw2XkEwM5KuV3wyFiMHvHERPpump/pools?page=1)
+- liquidity_drop: liquidity -62.9% since last check (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/qpJ3FoELgLbwn8WYw2XkEwM5KuV3wyFiMHvHERPpump/pools?page=1)
+- pool_age: pool is 0.0h old (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/qpJ3FoELgLbwn8WYw2XkEwM5KuV3wyFiMHvHERPpump/pools?page=1)
+Data: CoinGecko API
+[exit] DRY RUN Lone: no route: {"error":"No routes found","errorCode":"NO_ROUTES_FOUND"}
+ALLOW Punch safe size $294
+REDUCE MTRUMP safe size $6
+REDUCE OPIUM safe size $15
+REDUCE monke safe size $13
+REDUCE Sakura safe size $12
+BLOCK NOOBIE (JDt3QpcAfdMSkcT3GfeSapndawf7qFFSvpDhdEVopump)
+- liquidity_depth: $100 is ~97.30% impact on $206 liquidity (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/JDt3QpcAfdMSkcT3GfeSapndawf7qFFSvpDhdEVopump/pools?page=1)
+- liquidity_drop: liquidity -47.8% since last check (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/JDt3QpcAfdMSkcT3GfeSapndawf7qFFSvpDhdEVopump/pools?page=1)
+- pool_age: pool is 0.0h old (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/JDt3QpcAfdMSkcT3GfeSapndawf7qFFSvpDhdEVopump/pools?page=1)
+Data: CoinGecko API
+[exit] DRY RUN NOOBIE: no route: {"error":"No routes found","errorCode":"NO_ROUTES_FOUND"}
+REDUCE Blade safe size $13
+REDUCE JUMP safe size $12
+REDUCE FLINDLE safe size $13
+REDUCE grave safe size $14
+REDUCE ANIMAL safe size $15
+ALLOW Minechy safe size $778
+REDUCE DOOYET safe size $14
+BLOCK Black (7xbQMZ8r7zbZ86NXoi2Y6gD14FQxhbmN2YmbDw9bpump)
+- liquidity_depth: $100 is ~106.80% impact on $187 liquidity (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/7xbQMZ8r7zbZ86NXoi2Y6gD14FQxhbmN2YmbDw9bpump/pools?page=1)
+- liquidity_drop: liquidity -62.5% since last check (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/7xbQMZ8r7zbZ86NXoi2Y6gD14FQxhbmN2YmbDw9bpump/pools?page=1)
+- pool_age: pool is 0.0h old (https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/7xbQMZ8r7zbZ86NXoi2Y6gD14FQxhbmN2YmbDw9bpump/pools?page=1)
+Data: CoinGecko API
+[exit] DRY RUN Black: no route: {"error":"No routes found","errorCode":"NO_ROUTES_FOUND"}
+REDUCE Doodlebug safe size $13
+REDUCE Lone safe size $4
+ALLOW Punch safe size $292
+REDUCE MTRUMP safe size $6
+REDUCE OPIUM safe size $15
+REDUCE monke safe size $13
+REDUCE Sakura safe size $12
+REDUCE NOOBIE safe size $2
+REDUCE Blade safe size $13
