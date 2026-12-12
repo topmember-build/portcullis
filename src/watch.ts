@@ -34,7 +34,7 @@ async function handleBlock(s: Snapshot, prev: Snapshot | null, r: Result): Promi
 
   let label = "UNVERIFIED";
   if (route.kind === "noroute" || (route.found && realisedPct < MIN_REALISED_PCT)) label = "RUGGED";
-  else if (route.found) label = "MIGRATED";
+  else if (route.found) label = "EXITABLE";
 
   const extra = `Exit check (Jupiter, mainnet): ${route.note}; $${POSITION_USD} position would fetch $${(route.outUsd ?? 0).toFixed(4)} (${realisedPct.toFixed(1)}%) => ${label}`;
   const text = note(s, r, extra);
