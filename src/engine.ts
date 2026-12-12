@@ -19,7 +19,7 @@ export function evaluate(
     signal: "liquidity_depth",
     // Oversized order is a sizing problem (REDUCE), not danger. Only a dead pool is danger.
     severity: sev(maxSafeUsd < 1, impactPct > policy.maxImpactPct),
-    value: `$${orderUsd} is ~${impactPct.toFixed(2)}% impact on $${Math.round(s.liquidityUsd)} liquidity`,
+    value: `$${orderUsd} is ${impactPct > 999 ? ">999" : "~" + impactPct.toFixed(2)}% impact on $${Math.round(s.liquidityUsd)} liquidity`,
     rule: `impact <= ${policy.maxImpactPct}%`,
     source: src("liquidity"),
   });
