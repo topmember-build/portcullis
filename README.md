@@ -7,10 +7,6 @@ Built for the **Long Tail hackathon** (CoinGecko API x Superteam), **AI Agents t
 
 > Market data provided by [CoinGecko API](https://www.coingecko.com/en/api).
 
-- Demo video: TODO
-- Landing page: TODO
-- Team: TODO
-
 ## The problem
 
 Holding long-tail Solana tokens carries a failure that happens in minutes: the liquidity pool is emptied, and by the time you look at a chart the exit is gone. Dashboards show prices. They do not tell you whether you could sell right now, and they cannot act while you sleep.
